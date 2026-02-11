@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+     <!-- QR library (клиентская генерация QR) -->
+    <script src="./libs/qrcode.min.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="bg">
+      <div class="glow glow-a"></div> 
+      <div class="glow glow-b"></div>
+    </div>
+
+    <main class="container">
+      <header class="header">
+        <div class="badge">MVP</div>
+        <h1>URL Shortener</h1>
+        <p class="subtitle">Вставь длинную ссылку — получи короткую и QR-код.</p>
+      </header>
+
+      <section class="card">
+        <label class="label" for="urlInput">Длинный URL</label>
+
+        <div class="inputWrap">
+          <input
+            id="urlInput"
+            type="url"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="https://example.com/some/very/long/link"
+          />
+          <button id="clearBtn" class="iconBtn" type="button" title="Очистить" aria-label="Очистить">
+            ✕
+          </button>
+        </div>
+
+        <div class="actions">
+          <button id="shortBtn" class="btn primary" type="button">
+            <span class="btnText">Короткая ссылка</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+
+          <button id="qrBtn" class="btn ghost" type="button">
+            QR
+          </button>
+        </div>
+
+        <div id="hint" class="hint">
+          Поддерживаются только ссылки с <code>http://</code> или <code>https://</code>
+        </div>
+
+        <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+      </section>
+
+      <section id="resultCard" class="card result hidden" aria-live="polite">
+        <div class="resultTop">
+          <div>
+            <div class="resultLabel">Результат</div>
+            <a id="shortLink" class="shortLink" href="#" target="_blank" rel="noreferrer">
+              —
+            </a>
+          </div>
+
+          <div class="resultBtns">
+            <button id="copyBtn" class="btn small" type="button">Copy</button>
+            <button id="openBtn" class="btn small ghost" type="button">Open</button>
+          </div>
+        </div>
+
+        <div class="qrWrap">
+          <div class="qrHeader">
+            <div class="resultLabel">QR-код</div>
+            <div id="qrStatus" class="qrStatus">Нажми “QR”</div>
+          </div>
+
+          <div class="qrBox">
+            <div id="qrTarget"></div>
+            <div class="qrFallback" id="qrFallback">QR появится здесь</div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Фронт готов к подключению API: <code>POST /shorten</code></span>
+      </footer>
+    </main>
+  </body>
+</html>
